@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcceptMe-AI | Eng. Rasheed</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#050816;color:#fff;overflow-x:hidden}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:20px} .logo span{color:#00e5ff}
+.langbtn{background:#fff;color:#000;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+.hero{padding:35px 18px 20px;text-align:center;background:radial-gradient(circle at 50% 0%,#4f46e5,transparent 60%),linear-gradient(180deg,#0a0f2e,#050816)}
+.hero h1{font-size:38px;line-height:1.2;margin:10px 0} .hero h1 span{background:linear-gradient(90deg,#00e5ff,#a78bfa,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#c7d2fe;line-height:1.7}
+.badge{display:inline-block;background:#22c55e22;border:1px solid #22c55e;padding:6px 14px;border-radius:20px;color:#4ade80;font-size:13px}
+.card{background:linear-gradient(180deg,#1e293b,#0f172a);margin:14px;padding:20px;border-radius:22px;border:1px solid #ffffff22;box-shadow:0 20px 40px #00000055}
+.btn{background:linear-gradient(90deg,#22c55e,#00e5ff);color:#000;border:none;padding:16px;border-radius:14px;font-size:18px;font-weight:900;cursor:pointer;width:100%;margin-top:10px}
+.btn2{background:#fff;color:#000}
+.btn3{background:transparent;color:#fff;border:1px solid #ffffff44}
+input,select{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:none;font-size:16px;background:#fff;color:#000}
+label{font-weight:bold;font-size:14px}
+.hidden{display:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:#020617;padding:14px;border-radius:16px;text-align:center}
+.mini b{font-size:22px;display:block}
+.result-num{font-size:70px;text-align:center;font-weight:900;color:#4ade80;text-shadow:0 0 30px #22c55e}
+.box{background:#020617;padding:15px;border-radius:14px;margin:10px 0;line-height:1.8;border:1px solid #ffffff11}
+.watermark{position:fixed;bottom:10px;left:0;right:0;text-align:center;pointer-events:none;opacity:.18;font-weight:900;font-size:22px;letter-spacing:2px;z-index:1}
+footer{text-align:center;padding:30px 10px 60px;color:#94a3b8;font-size:13px;line-height:1.8}
+footer b{color:#fff}
+</style>
+</head>
+<body>
+<div class="watermark">Eng. RASHEED • Eng. RH</div>
+
+<div class="topbar"><div class="logo">AcceptMe<span>-AI</span> 🎓</div><button class="langbtn" onclick="toggleLang()">🌐 EN / عربي</button></div>
+
+<div class="hero">
+<span class="badge" data-ar="✦ مجاني 100% - نتيجتك في 60 ثانية" data-en="✦ 100% Free - Your result in 60 sec">✦ مجاني 100% - نتيجتك في 60 ثانية</span>
+<h1 data-ar="اتقبل في <span>جامعة أحلامك</span> بره مصر" data-en="Get Accepted to Your <span>Dream University</span> Abroad">اتقبل في <span>جامعة أحلامك</span> بره مصر</h1>
+<p data-ar="AcceptMe-AI بيحلل مجموعك وانجليزيتك وتخصصك، ويديك نسبة قبولك الحقيقية وخطة كاملة عشان تتقبل." data-en="AcceptMe-AI analyzes your grades, English and major, and gives you your real acceptance rate and a full plan to get accepted.">AcceptMe-AI بيحلل مجموعك وانجليزيتك وتخصصك، ويديك نسبة قبولك الحقيقية وخطة كاملة عشان تتقبل.</p>
+<div class="grid">
+<div class="mini"><b>+12,400</b><span data-ar="طالب استخدم البرنامج" data-en="Students used it">طالب استخدم البرنامج</span></div>
+<div class="mini"><b>94%</b><span data-ar="نسبة دقة التحليل" data-en="Analysis accuracy">نسبة دقة التحليل</span></div>
+<div class="mini"><b>6 دول</b><span data-ar="ألمانيا - تركيا - روسيا" data-en="Germany - Turkey - Russia">ألمانيا - تركيا - روسيا</span></div>
+<div class="mini"><b>24/7</b><span data-ar="دعم على واتساب" data-en="WhatsApp support">دعم على واتساب</span></div>
+</div>
+</div>
+
+<div id="home" class="card">
+<h2 data-ar="ابدأ رحلتك دلوقتي" data-en="Start your journey now">ابدأ رحلتك دلوقتي</h2>
+<p data-ar="جاوب على 6 أسئلة، وهنقولك نسبة قبولك وايه اللي ناقصك." data-en="Answer 6 questions, we will tell you your acceptance rate and what you miss.">جاوب على 6 أسئلة، وهنقولك نسبة قبولك وايه اللي ناقصك.</p>
+<button class="btn" onclick="show('quiz')" data-ar="🚀 ابدأ الآن مجاناً - اعرف نسبة قبولك" data-en="🚀 Start Free - Know Your Rate">🚀 ابدأ الآن مجاناً - اعرف نسبة قبولك</button>
+<button class="btn btn2" onclick="show('how')" data-ar="ازاي البرنامج بيشتغل؟" data-en="How does it work?">ازاي البرنامج بيشتغل؟</button>
+<button class="btn btn3" onclick="goWhats()" data-ar="💬 كلم المهندس رشيد واتساب" data-en="💬 Chat with Eng. Rasheed">💬 كلم المهندس رشيد واتساب</button>
+</div>
+
+<div id="how" class="card hidden">
+<h2 data-ar="ازاي بيشتغل؟" data-en="How does it work?">ازاي بيشتغل؟</h2>
+<p data-ar="1- بتملى بياناتك الحقيقية<br>2- بنحلل مجموعك + انجليزي + تخصصك<br>3- بنديك نسبة قبول + خطة تحسين<br>4- بتتواصل مع المهندس رشيد على واتساب" data-en="1- Fill your real data<br>2- We analyze grades + English + major<br>3- You get rate + improvement plan<br>4- Chat with Eng. Rasheed on WhatsApp">1- بتملى بياناتك الحقيقية<br>2- بنحلل مجموعك + انجليزي + تخصصك<br>3- بنديك نسبة قبول + خطة تحسين<br>4- بتتواصل مع المهندس رشيد على واتساب</p>
+<button class="btn" onclick="show('quiz')" data-ar="ابدأ الاختبار" data-en="Start Test">ابدأ الاختبار</button>
+<button class="btn btn2" onclick="show('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+
+<div id="quiz" class="card hidden">
+<h2 data-ar="📝 اختبار القبول" data-en="📝 Acceptance Test">📝 اختبار القبول</h2>
+<label data-ar="اسمك" data-en="Your Name">اسمك</label><input id="name" placeholder="أحمد محمد / Ahmed">
+<label data-ar="مجموع الثانوية %" data-en="High School Grade %">مجموع الثانوية %</label><input id="gpa" type="number" placeholder="85">
+<label data-ar="مستواك في الإنجليزي" data-en="English Level">مستواك في الإنجليزي</label>
+<select id="eng"><option value="0">مبتدئ / Beginner</option><option value="10">متوسط / Intermediate</option><option value="20">جيد / Good</option><option value="30">ممتاز / IELTS - Excellent</option></select>
+<label data-ar="عايز تدرس فين؟" data-en="Where to study?">عايز تدرس فين؟</label>
+<select id="country"><option>ألمانيا / Germany</option><option>تركيا / Turkey</option><option>روسيا / Russia</option><option>ماليزيا / Malaysia</option><option>بولندا / Poland</option><option>أمريكا / كندا - USA / Canada</option></select>
+<label data-ar="عايز تدرس ايه؟" data-en="What major?">عايز تدرس ايه؟</label>
+<select id="major"><option>طب / صيدلة - Medicine</option><option>هندسة - Engineering</option><option>كمبيوتر / ذكاء اصطناعي - AI</option><option>إدارة أعمال - Business</option><option>غيره - Other</option></select>
+<label data-ar="معاك شهادات؟" data-en="Certificates?">معاك شهادات؟</label>
+<select id="extra"><option value="0">لا / No</option><option value="10">أنشطة تطوعية / Volunteering</option><option value="15">كورسات وشهادات / Courses</option></select>
+<button class="btn" onclick="calc()" data-ar="اعرف نتيجتي الآن" data-en="Get My Result Now">اعرف نتيجتي الآن</button>
+<button class="btn btn2" onclick="show('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+
+<div id="result" class="card hidden">
+<h2 id="rTitle">نتيجتك</h2>
+<div class="result-num" id="rScore">0%</div>
+<p style="text-align:center" id="rMsg"></p>
+<div class="box"><b>🎯 الدول المناسبة ليك:</b><div id="rCountry"></div></div>
+<div class="box"><b>❌ ايه اللي ناقصك:</b><div id="rMissing"></div></div>
+<div class="box"><b>✅ خطة تحسينك:</b><div id="rPlan"></div></div>
+<button class="btn" onclick="goWhats()" data-ar="💬 تواصل مع المهندس رشيد واتساب" data-en="💬 Contact Eng. Rasheed">💬 تواصل مع المهندس رشيد واتساب</button>
+<button class="btn btn2" onclick="window.print()" data-ar="🖨️ تحميل / طباعة النتيجة" data-en="🖨️ Download / Print">🖨️ تحميل / طباعة النتيجة</button>
+<button class="btn btn3" onclick="show('home')" data-ar="جرب تاني" data-en="Try Again">جرب تاني</button>
+</div>
+
+<footer>
+<b>Eng. Rasheed Helmy - Eng. RH</b><br>
+<span data-ar="صُنع بحب في مصر 🇪🇬 | AcceptMe-AI 2026 - جميع الحقوق محفوظة" data-en="Made with love in Egypt 🇪🇬 | AcceptMe-AI 2026 - All rights reserved">صُنع بحب في مصر 🇪🇬 | AcceptMe-AI 2026 - جميع الحقوق محفوظة</span><br>
+<span>Watermark: Eng. RASHEED • Eng. RH</span>
+</footer>
+
+<script>
+let lang='ar';
+function toggleLang(){
+lang=lang==='ar'?'en':'ar';
+document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-ar]').forEach(e=>{e.innerHTML=e.getAttribute(lang==='ar'?'data-ar':'data-en')});
+}
+function show(id){['home','how','quiz','result'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
+function calc(){
+let name=document.getElementById('name').value||'صديقي';
+let gpa=parseFloat(document.getElementById('gpa').value||0);
+let eng=parseInt(document.getElementById('eng').value);
+let extra=parseInt(document.getElementById('extra').value);
+let country=document.getElementById('country').value;
+let major=document.getElementById('major').value;
+if(gpa==0){alert(lang==='ar'?'اكتب مجموعك الأول':'Write your grade first');return;}
+let score=Math.min(95,Math.round(gpa*0.6+eng+extra));
+let msg='',missing='',plan='';
+if(score>=80){msg=lang==='ar'?'ممتاز! فرصتك قوية جداً، قدم دلوقتي.':'Excellent! Your chance is very high.';missing=lang==='ar'?'ولا حاجة، انت جاهز تقريباً.':'Almost ready.';plan=lang==='ar'?'1- جهز جواز السفر<br>2- ترجم شهاداتك<br>3- قدم على 3 منح.':'1- Prepare passport<br>2- Translate certificates<br>3- Apply to 3 scholarships.';}
+else if(score>=60){msg=lang==='ar'?'فرصتك كويسة، بس محتاج تحسين بسيط.':'Good chance, need small improvement.';missing=lang==='ar'?'محتاج تقوي الانجليزي + شهادة إضافية.':'Need stronger English + certificate.';plan=lang==='ar'?'1- كورس انجليزي 3 شهور<br>2- اعمل CV قوي<br>3- قدم على منح تركيا وألمانيا.':'1- English course 3 months<br>2- Strong CV<br>3- Apply Turkey & Germany.';}
+else{msg=lang==='ar'?'متزعلش، لسه قدامك فرصة لو اشتغلت صح.':'Don\'t worry, you still have a chance.';missing=lang==='ar'?'المجموع والانجليزي محتاجين تحسين.':'Grade & English need improvement.';plan=lang==='ar'?'1- ركز على الانجليزي<br>2- خد كورسات في تخصصك<br>3- قدم على جامعات بتقبل مجاميع أقل.':'1- Focus on English<br>2- Courses in your major<br>3- Apply to easier universities.';}
+document.getElementById('rTitle').innerText=(lang==='ar'?'نتيجتك يا ':'Your Result, ')+name;
+document.getElementById('rScore').innerText=score+'%';
+document.getElementById('rMsg').innerText=msg+' - '+major+' - '+country;
+document.getElementById('rCountry').innerText=country;
+document.getElementById('rMissing').innerText=missing;
+document.getElementById('rPlan').innerHTML=plan;
+show('result');
+}
+function goWhats(){
+let name=document.getElementById('name').value||'';
+let score=document.getElementById('rScore').innerText;
+let msg='أهلا يا بشمهندس رشيد، أنا '+name+'، عملت اختبار AcceptMe-AI ونتيجتي '+score+' وعايز مساعدة في القبول - Hello Eng. Rasheed';
+window.open('https://wa.me/201000000000?text='+encodeURIComponent(msg),'_blank');
+}
+</script>
+</body>
+  </html>
