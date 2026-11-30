@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R.H | LEARN. BUILD. DEVELOP.</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#05070D;color:#fff;padding-bottom:80px;overflow-x:hidden}
+@keyframes goldShine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 15px #D4AF3766}50%{box-shadow:0 0 30px #D4AF37AA}}
+#splash{position:fixed;inset:0;background:#05070D;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:splashOut .5s 2s forwards}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
+.splashRH{font-size:100px;font-weight:900;background:linear-gradient(180deg,#FFF8DC,#D4AF37,#8B6914,#D4AF37);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShine 3s infinite;line-height:1}
+.topLux{text-align:center;padding:18px 12px 10px;background:radial-gradient(ellipse at top,#1A2233,#05070D);border-bottom:1px solid #D4AF3744}
+.topLux h1{margin:0;font-size:72px;line-height:1;font-weight:900;background:linear-gradient(180deg,#FFF8DC,#D4AF37,#8B6914,#F5D67B);background-size:200% 200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:goldShine 4s infinite}
+.topLux .sub{color:#38BDF8;font-weight:800;letter-spacing:5px;font-size:14px;margin-top:4px}
+.topLux .owner{color:#D4AF37;font-weight:700;margin-top:4px;font-size:15px}
+.hero{padding:10px 14px 18px;text-align:center;background:radial-gradient(ellipse at center,#0F1626,#05070D)}
+.shieldWrap{position:relative;width:210px;height:210px;margin:10px auto;animation:fadeUp .8s}
+.shield{width:170px;height:170px;margin:auto;background:linear-gradient(180deg,#F5D67B,#D4AF37,#8B6914);border-radius:50% 50% 50% 50% / 20% 20% 55% 55%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px #D4AF3788;border:4px solid #FFF8DC;position:relative;z-index:2}
+.shield span{font-size:56px;font-weight:900;color:#4A3500;font-family:serif}
+.laurel{position:absolute;inset:-10px;font-size:190px;opacity:.25;z-index:1;text-align:center}
+.iconL,.iconR{position:absolute;font-size:26px;background:#0B1220;border:1px solid #38BDF866;border-radius:12px;padding:6px;z-index:3}
+.mainTitle{font-size:32px;font-weight:900;background:linear-gradient(180deg,#FFF8DC,#D4AF37);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:10px 0 2px}
+.mainSub{color:#38BDF8;font-size:22px;font-weight:800;margin:0}
+.divider{height:1px;background:linear-gradient(90deg,transparent,#D4AF37,transparent);margin:14px 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.luxBox{background:linear-gradient(180deg,#0B1220,#05070D);border:1px solid #D4AF37AA;border-radius:12px;padding:14px;text-align:center}
+.luxBox b{font-size:26px;display:block}.luxBox b.gold{color:#D4AF37}.luxBox b.blue{color:#38BDF8}.luxBox small{color:#D4AF37}
+.btnLux{background:linear-gradient(180deg,#1E3A5F,#0B1220);border:1px solid #D4AF37;color:#fff;padding:16px;border-radius:14px;font-weight:900;font-size:18px;width:100%;cursor:pointer;animation:glowPulse 2s infinite}
+.btnLux span{color:#38BDF8;display:block;font-size:15px;letter-spacing:3px}
+.card{background:#111827;margin:12px;padding:18px;border-radius:18px;border:1px solid #D4AF3744}
+.btn{background:#38BDF8;color:#000;border:none;padding:15px;border-radius:12px;font-weight:900;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+.btn2{background:#fff;color:#000}.btn3{background:transparent;color:#fff;border:1px solid #4B5563}
+input,select,textarea{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:none;font-size:16px;background:#fff;color:#000}
+label{font-weight:bold;font-size:14px;display:block;margin-top:8px}.hidden{display:none}
+.box{background:#0B0F1A;padding:13px;border-radius:12px;margin:9px 0;line-height:1.7}
+.post{background:#0B0F1A;padding:13px;border-radius:14px;margin:9px 0}
+.course{background:#0B0F1A;padding:14px;border-radius:14px;margin:9px 0;border:1px solid #D4AF3744}
+.tag{display:inline-block;background:#D4AF37;color:#000;font-size:11px;padding:3px 8px;border-radius:8px;font-weight:bold}
+.opt{display:block;background:#0B0F1A;padding:14px;border-radius:12px;margin:7px 0;cursor:pointer;border:2px solid #374151;text-align:left;direction:ltr}.opt.sel{background:#D4AF37;color:#000;font-weight:bold}
+.progress{height:8px;background:#374151;border-radius:10px;overflow:hidden}.progress div{height:100%;background:#D4AF37}
+.result-num{font-size:56px;text-align:center;font-weight:900;color:#D4AF37}
+footer{text-align:center;padding:18px;color:#9CA3AF;font-size:13px}
+.searchBar{display:flex;gap:8px;margin:10px 0}.searchBar input{flex:1;margin:0;border-radius:25px}.searchBar button{background:#D4AF37;color:#000;border:none;padding:12px 16px;border-radius:25px;font-weight:bold}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.tab{flex-shrink:0;background:#1F2937;color:#fff;border:1px solid #D4AF3744;padding:11px 18px;border-radius:25px;font-weight:bold;cursor:pointer}.tab.active{background:#D4AF37;color:#000}
+.catTitle{font-size:18px;font-weight:900;margin:14px 0 6px;color:#D4AF37}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0B0F1A;border-top:1px solid #D4AF3744;display:flex;justify-content:space-around;padding:10px 0 14px;z-index:99}
+.bottomNav button{background:none;border:none;color:#9CA3AF;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}.bottomNav button.active{color:#D4AF37}.bottomNav button span{font-size:20px}
+.chatfab{position:fixed;bottom:90px;right:16px;width:56px;height:56px;border-radius:50%;background:#25D366;font-size:24px;border:none;z-index:98}
+.chatbox{position:fixed;bottom:160px;right:8px;left:8px;max-width:430px;margin:auto;background:#ECE5DD;border-radius:16px;z-index:100;display:none;overflow:hidden}
+.chathead{background:#075E54;color:#fff;padding:12px;display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#D4AF37;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
+.chatmsgs{height:280px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#ECE5DD}
+.msg{padding:10px 12px;border-radius:12px;max-width:85%;font-size:14px;color:#000}.me{background:#DCF8C6;align-self:flex-end}.admin{background:#fff;align-self:flex-start}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#F0F2F5}.quick button{background:#fff;border:1px solid #25D366;color:#075E54;padding:7px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+.chatinput{display:flex;gap:6px;padding:8px;background:#F0F2F5}.chatinput input{flex:1;margin:0;border-radius:25px}.sendBtn{width:48px;height:48px;border-radius:50%;background:#25D366;border:none;font-size:20px}
+.cert{border:2px dashed #D4AF37;padding:18px;text-align:center;background:#fff;color:#000;border-radius:16px}
+</style>
+</head>
+<body>
+<div id="splash"><div class="splashRH">R.H</div><div style="color:#38BDF8;letter-spacing:4px;font-weight:800">LEARN • BUILD • DEVELOP</div><div style="color:#D4AF37;margin-top:6px">Eng. Rasheed | راعي</div></div>
+
+<div class="topLux"><h1>R.H</h1><div class="sub">• LEARN • BUILD • DEVELOP</div><div class="owner">Eng. Rasheed | راعي</div></div>
+
+<div id="home">
+<div class="hero">
+<div class="shieldWrap">
+<span class="iconL" style="top:10px;left:-18px">📖</span><span class="iconR" style="top:10px;right:-18px">&lt;/&gt;</span>
+<span class="iconL" style="top:80px;left:-28px">💼</span><span class="iconR" style="top:80px;right:-28px">💡</span>
+<span class="iconL" style="bottom:10px;left:-14px">🎓</span><span class="iconR" style="bottom:10px;right:-14px">📈</span>
+<div class="laurel">🌿</div>
+<div class="shield"><span>R.H</span></div>
+</div>
+<div class="mainTitle" data-ar="مهارتك = مستقبلك" data-en="Your Skills = Your Future">مهارتك = مستقبلك</div>
+<p class="mainSub" data-ar="تعلّم • ابنِ • تطوّر" data-en="Learn • Build • Develop">تعلّم • ابنِ • تطوّر</p>
+<div class="divider"></div>
+<div class="grid">
+<div class="luxBox"><span style="font-size:22px">👥</span><b class="blue" id="num1">0</b><small data-ar="طالب" data-en="Students">طالب</small></div>
+<div class="luxBox"><span style="font-size:22px">⭐</span><b class="gold" id="num2">0%</b><small data-ar="دقة" data-en="Accuracy">دقة</small></div>
+<div class="luxBox"><span style="font-size:22px">▶️</span><b class="blue" id="num3">0</b><small data-ar="كورس" data-en="Courses">كورس</small></div>
+<div class="luxBox"><span style="font-size:22px">🧊</span><b class="gold" id="num4">0</b><small data-ar="قسم" data-en="Categories">قسم</small></div>
+</div>
+<button class="btnLux" onclick="show('engtest')">✨ <span data-ar="ابدأ اختبار" data-en="Start Test">ابدأ اختبار</span> LEVEL UP 💬<span>LEVEL UP</span></button>
+<button class="btn" onclick="show('courses')" data-ar="ادخل متجر الكورسات" data-en="Open Courses Store">ادخل متجر الكورسات</button>
+</div>
+</div>
+
+<div id="engtest" class="card hidden">
+<h2 data-ar="اختبار R.H" data-en="R.H Test">اختبار R.H</h2>
+<div id="startBox">
+<label data-ar="اكتب اسمك" data-en="Write Your Name">اكتب اسمك</label><input id="userName" type="text" inputmode="text" placeholder="Ahmed">
+<label data-ar="هدفك؟" data-en="Your Goal?">هدفك؟</label><input id="userGoal" type="text" inputmode="text" placeholder="Coding / Design / English...">
+<button class="btn" onclick="startRealTest()" data-ar="ابدأ" data-en="Start">ابدأ</button>
+</div>
+<div id="quizBox" class="hidden">
+<div class="progress"><div id="prog" style="width:10%"></div></div>
+<p id="qCount" style="text-align:center;font-weight:bold">سؤال 1 / 10</p>
+<div id="qBox"></div>
+<input id="noteInput" type="text" inputmode="text" placeholder="Note...">
+<button class="btn" id="nextBtn" onclick="nextQ()">التالي</button>
+</div>
+<button class="btn btn2" onclick="show('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+
+<div id="engresult" class="card hidden">
+<h2 data-ar="نتيجتك" data-en="Your Result">نتيجتك</h2><div class="result-num" id="engLevel">B1</div><p style="text-align:center" id="engDesc"></p>
+<div class="cert"><div style="font-size:30px;font-weight:900;color:#D4AF37">R.H</div><b>LEARN. BUILD. DEVELOP. CERTIFICATE</b><br><span id="certName">Student</span><br><span data-ar="المستوى:" data-en="Level:">المستوى:</span> <b id="certLevel">B1</b><br><small>Eng. Rasheed Helmy</small></div>
+<button class="btn" onclick="window.print()" data-ar="اطبع شهادتك" data-en="Print Certificate">اطبع شهادتك</button>
+<button class="btn btn2" onclick="show('courses')" data-ar="الكورس المناسب" data-en="Best Course">الكورس المناسب</button>
+<button class="btn btn3" onclick="show('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+
+<div id="community" class="card hidden">
+<h2 data-ar="المجتمع" data-en="Community">المجتمع</h2>
+<label data-ar="اسمك" data-en="Name">اسمك</label><input id="postName" type="text" inputmode="text" placeholder="Ahmed">
+<label data-ar="اكتب بوست" data-en="Write Post">اكتب بوست</label><textarea id="postText" rows="2" inputmode="text" placeholder="..."></textarea>
+<button class="btn" onclick="addPost()" data-ar="انشر" data-en="Post">انشر</button><div id="posts"></div>
+<button class="btn btn2" onclick="show('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+
+<div id="courses" class="card hidden">
+<h2 data-ar="متجر كورسات R.H" data-en="R.H Courses Store">متجر كورسات R.H</h2>
+<div class="searchBar"><input id="searchInput" type="text" inputmode="text" placeholder="Search..." oninput="searchCourses()"><button onclick="searchCourses()" data-ar="بحث" data-en="Search">بحث</button></div>
+<div class="tabs">
+<button class="tab active" onclick="filterCourse('all',this)" data-ar="الكل" data-en="All">الكل</button>
+<button class="tab" onclick="filterCourse('eng',this)" data-ar="انجليزي" data-en="English">انجليزي</button>
+<button class="tab" onclick="filterCourse('code',this)" data-ar="برمجة" data-en="Coding">برمجة</button>
+<button class="tab" onclick="filterCourse('graphic',this)" data-ar="جرافيك" data-en="Graphics">جرافيك</button>
+<button class="tab" onclick="filterCourse('ai',this)" data-ar="ذكاء اصطناعي" data-en="AI">ذكاء اصطناعي</button>
+<button class="tab" onclick="filterCourse('biz',this)" data-ar="بيزنس" data-en="Business">بيزنس</button>
+</div>
+<div id="courseList"></div>
+<button class="btn btn2" onclick="show('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+
+<div id="team" class="card hidden">
+<h2 data-ar="الفريق" data-en="Team">الفريق</h2>
+<label data-ar="اسمك" data-en="Name">اسمك</label><input id="modName" type="text" inputmode="text" placeholder="Your Name">
+<button class="btn" onclick="registerMod()" data-ar="سجل كمسؤول" data-en="Register">سجل كمسؤول</button>
+<div class="box"><b>Eng. Rasheed Helmy</b> <span class="tag">ADMIN</span></div>
+<div id="modsList"></div>
+<button class="btn btn2" onclick="show('home')" data-ar="رجوع" data-en="Back">رجوع</button>
+</div>
+
+<footer><b style="color:#D4AF37">R.H | LEARN. BUILD. DEVELOP. - Eng. Rasheed Helmy</b><br><span data-ar="مهارتك = مستقبلك" data-en="Your Skills = Your Future">مهارتك = مستقبلك</span></footer>
+
+<div class="bottomNav">
+<button class="active" onclick="show('home');setActive(this)"><span>🌐</span><span data-ar="الرئيسية" data-en="Home">الرئيسية</span></button>
+<button onclick="show('courses');setActive(this)"><span>📖</span><span data-ar="كورسات" data-en="Courses">كورسات</span></button>
+<button onclick="show('engtest');setActive(this)"><span>💡</span><span data-ar="اختبار" data-en="Test">اختبار</span></button>
+<button onclick="show('community');setActive(this)"><span>👥</span><span data-ar="مجتمع" data-en="Community">مجتمع</span></button>
+<button onclick="openChat()"><span>💬</span><span data-ar="شات" data-en="Chat">شات</span></button>
+<button onclick="toggleLang()"><span>🇬🇧</span><span data-ar="EN" data-en="عربي">EN</span></button>
+</div>
+
+<button class="chatfab" onclick="openChat()">💬</button>
+<div id="chatbox" class="chatbox">
+<div class="chathead"><div class="avatar">R.H</div><div style="flex:1"><b>R.H - Eng. Rasheed</b><br><small data-ar="متصل الآن" data-en="Online Now">متصل الآن</small></div><span onclick="openChat()" style="cursor:pointer">✕</span></div>
+<div class="quick"><button onclick="quickSend('عايز كورس برمجة')">Coding</button><button onclick="quickSend('عايز كورس جرافيك')">Graphics</button><button onclick="quickSend('عايز كورس انجليزي')">English</button><button onclick="quickSend('عايز كورس AI')">AI</button></div>
+<div class="chatmsgs" id="chatmsgs"><div class="msg admin">أهلا بيك في R.H 👋 تعلّم. ابنِ. تطوّر.</div></div>
+<div class="chatinput"><input id="chatIn" type="text" inputmode="text" placeholder="..."><button class="sendBtn" onclick="sendChat()">➤</button></div>
+</div>
+
+<script>
+let lang='ar';
+function toggleLang(){lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(e=>{e.textContent=e.getAttribute(lang==='ar'?'data-ar':'data-en')});renderCourses();}
+function setActive(btn){document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function show(id){['home','engtest','engresult','community','courses','team'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
+function animateNum(id,target,suffix){let el=document.getElementById(id);let cur=0;let step=Math.ceil(target/50);let iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv);}el.innerText=cur.toLocaleString()+suffix;},25);}
+let base=21805+new Date().getDate()*2;animateNum('num1',base,'+');animateNum('num2',96,'%');animateNum('num3',14,'');animateNum('num4',5,'');
+setInterval(()=>{let el=document.getElementById('num1');let n=parseInt(el.innerText.replace(/[^0-9]/g,''))+1;el.innerText='+'+n.toLocaleString();},8000);
+const QS=[
+{q:'I ___ to school every day.',o:['go','goes','going','goed'],a:0},
+{q:'She ___ English very well.',o:['speak','speaks','speaking','spoke'],a:1},
+{q:'What is past of "eat"?',o:['eated','ate','eating','eats'],a:1},
+{q:'They ___ playing now.',o:['is','are','am','be'],a:1},
+{q:'I have ___ money.',o:['many','much','peoples','few cars'],a:1},
+{q:'If it rains, we ___ at home.',o:['stay','will stay','stayed','stays'],a:1},
+{q:'Synonym of "happy"?',o:['sad','joyful','angry','tired'],a:1},
+{q:'He has lived here ___ 2015.',o:['for','since','from','at'],a:1},
+{q:'This book is ___ than that one.',o:['more interesting','most interesting','interestinger','interesting'],a:0},
+{q:'I wish I ___ speak French.',o:['can','could','will','am'],a:1},
+];
+let cur=0,ans=new Array(10).fill(-1),sel=-1;
+function startRealTest(){let n=document.getElementById('userName').value.trim();if(!n){alert(lang==='ar'?'اكتب اسمك الأول':'Write your name');return;}document.getElementById('startBox').classList.add('hidden');document.getElementById('quizBox').classList.remove('hidden');cur=0;renderQ();}
+function renderQ(){document.getElementById('qCount').innerText=(lang==='ar'?'سؤال ':'Question ')+(cur+1)+' / 10';document.getElementById('prog').style.width=((cur+1)*10)+'%';let q=QS[cur];let h='<div style="background:#0B0F1A;padding:16px;border-radius:12px;direction:ltr;text-align:left"><b>'+(cur+1)+'. '+q.q+'</b></div>';q.o.forEach((opt,i)=>{h+='<div class="opt" onclick="pickOpt('+i+',this)">'+opt+'</div>'});document.getElementById('qBox').innerHTML=h;document.getElementById('nextBtn').innerText=cur===9?(lang==='ar'?'اعرف نتيجتي':'Get Result'):(lang==='ar'?'التالي':'Next');}
+function pickOpt(i,el){sel=i;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');}
+function nextQ(){if(sel===-1){alert(lang==='ar'?'اختار إجابة':'Choose');return;}ans[cur]=sel;sel=-1;if(cur<9){cur++;renderQ();}else{let s=0;ans.forEach((a,i)=>{if(a===QS[i].a)s++});let lvl=s<=2?'A1':s<=4?'A2':s<=6?'B1':s<=8?'B2':'C1';document.getElementById('engLevel').innerText=lvl+' ('+s+'/10)';document.getElementById('engDesc').innerText=document.getElementById('userName').value+' - '+s+'/10';document.getElementById('certLevel').innerText=lvl;document.getElementById('certName').innerText=document.getElementById('userName').value;show('engresult');}}
+const COURSES=[
+{cat:'eng',title:'English Beginners - British Council',desc:'من A1 لـ B1',descEn:'From A1 to B1',price:'Free',link:'https://www.britishcouncil.org/english'},
+{cat:'eng',title:'IELTS Prep - Coursera',desc:'تحضير IELTS كامل',descEn:'Full IELTS Prep',price:'Free',link:'https://www.coursera.org/specializations/ielts'},
+{cat:'code',title:'Python - Udemy',desc:'بايثون من الصفر',descEn:'Python from Zero',price:'$12.99',link:'https://www.udemy.com/topic/python/'},
+{cat:'code',title:'HTML + CSS + JS - Coursera',desc:'اعمل موقع زي R.H',descEn:'Build site like R.H',price:'Free',link:'https://www.coursera.org/learn/html-css-javascript-for-web-developers'},
+{cat:'code',title:'Flutter - Mobile Apps',desc:'تطبيقات موبايل',descEn:'Mobile Apps',price:'$14.99',link:'https://www.udemy.com/topic/flutter/'},
+{cat:'code',title:'CS50 Harvard',desc:'أشهر كورس برمجة',descEn:'Most famous coding course',price:'Free',link:'https://cs50.harvard.edu/x/'},
+{cat:'graphic',title:'Photoshop - Udemy',desc:'فوتوشوب من الصفر',descEn:'Photoshop from Zero',price:'$12.99',link:'https://www.udemy.com/topic/adobe-photoshop/'},
+{cat:'graphic',title:'Illustrator - Logo Design',desc:'اعمل لوجو',descEn:'Make Logo',price:'$11.99',link:'https://www.udemy.com/topic/adobe-illustrator/'},
+{cat:'graphic',title:'Canva - Fast Design',desc:'تصميم سريع',descEn:'Fast Design',price:'Free',link:'https://www.canva.com/learn/'},
+{cat:'graphic',title:'UI/UX Figma - Coursera',desc:'تصميم تطبيقات',descEn:'App Design',price:'Free',link:'https://www.coursera.org/professional-certificates/google-ux-design'},
+{cat:'ai',title:'ChatGPT + AI',desc:'اتعلم AI صح',descEn:'Learn AI right',price:'Free',link:'https://www.coursera.org/learn/chatgpt'},
+{cat:'ai',title:'Machine Learning - Andrew Ng',desc:'أشهر كورس AI',descEn:'Most famous AI course',price:'Free',link:'https://www.coursera.org/specializations/machine-learning-introduction'},
+{cat:'biz',title:'Digital Marketing - Google',desc:'تسويق - شهادة جوجل',descEn:'Marketing - Google Cert',price:'Free',link:'https://learndigital.withgoogle.com/digitalgarage/course/digital-marketing'},
+{cat:'biz',title:'CV + Interview - LinkedIn',desc:'CV يقبلك في أي شغل',descEn:'CV that gets job',price:'Free Trial',link:'https://www.linkedin.com/learning/topics/resumes'},
+];
+let currentFilter='all', currentSearch='';
+function renderCourses(){
+let list=COURSES.filter(c=>(currentFilter==='all'||c.cat===currentFilter)&&(!currentSearch||c.title.toLowerCase().includes(currentSearch.toLowerCase())));
+let cats={eng:'English',code:'Coding',graphic:'Graphics',ai:'AI',biz:'Business'};
+let catsAr={eng:'انجليزي',code:'برمجة',graphic:'جرافيك',ai:'ذكاء اصطناعي',biz:'بيزنس'};
+let grouped={};list.forEach(c=>{if(!grouped[c.cat])grouped[c.cat]=[];grouped[c.cat].push(c);});
+let h='';for(let k in grouped){h+='<div class="catTitle">'+(lang==='ar'?catsAr[k]:cats[k])+' ('+grouped[k].length+')</div>';grouped[k].forEach(c=>{h+='<div class="course"><b>'+c.title+'</b><br><small>'+(lang==='ar'?c.desc:c.descEn)+'</small><br><span style="color:#4ADE80;font-weight:900">'+c.price+'</span><br><button class="btn btn3" onclick="window.open(\''+c.link+'\',\'_blank\')">'+(lang==='ar'?'افتح الكورس الحقيقي':'Open Real Course')+'</button></div>';});}
+if(!h)h='<div class="box">'+(lang==='ar'?'مفيش كورس':'No course')+'</div>';
+document.getElementById('courseList').innerHTML=h;
+}
+renderCourses();
+function filterCourse(cat,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');currentFilter=cat;renderCourses();}
+function searchCourses(){currentSearch=document.getElementById('searchInput').value.trim();renderCourses();}
+let posts=[{name:'Ahmed',text:'انا جبت B1، ازاي أوصل B2؟',likes:5},{name:'Eng. Rasheed',text:'اسمع انجليزي 30 دقيقة كل يوم.',likes:12}];
+function renderPosts(){document.getElementById('posts').innerHTML=posts.map((p,i)=>'<div class="post"><b>'+p.name+'</b><br><small>'+p.text+'</small><br><button onclick="posts['+i+'].likes++;renderPosts()" style="background:#374151;color:#fff;border:none;padding:7px 12px;border-radius:8px;margin-top:6px">❤️ '+p.likes+'</button></div>').join('');}
+renderPosts();
+function addPost(){let n=document.getElementById('postName').value||'Guest';let t=document.getElementById('postText').value.trim();if(!t){alert('اكتب حاجة');return;}posts.unshift({name:n,text:t,likes:0});document.getElementById('postText').value='';renderPosts();}
+let mods=[{name:'Sara - English'},{name:'Omar - Visa'}];
+function renderMods(){document.getElementById('modsList').innerHTML=mods.map(m=>'<div class="box"><b>'+m.name+'</b> <span class="tag">MODERATOR</span></div>').join('');}renderMods();
+function registerMod(){let n=document.getElementById('modName').value;if(!n){alert('اكتب اسمك');return;}mods.push({name:n});renderMods();alert('تم!');}
+function openChat(){let b=document.getElementById('chatbox');b.style.display=b.style.display==='block'?'none':'block';}
+function quickSend(t){document.getElementById('chatIn').value=t;sendChat();}
+function sendChat(){let inp=document.getElementById('chatIn');let txt=inp.value.trim();if(!txt)return;let box=document.getElementById('chatmsgs');box.innerHTML+='<div class="msg me">'+txt+'</div>';inp.value='';setTimeout(()=>{let r=lang==='ar'?'تمام ✅ روح لقسم الكورسات':'OK ✅ Go to Courses';box.innerHTML+='<div class="msg admin"><b>R.H:</b><br>'+r+'</div>';box.scrollTop=box.scrollHeight;},700);box.scrollTop=box.scrollHeight;}
+document.getElementById('chatIn').addEventListener('keypress',e=>{if(e.key==='Enter')sendChat();});
+</script>
+</body>
+  </html>
