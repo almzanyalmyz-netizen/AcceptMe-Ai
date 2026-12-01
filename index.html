@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R.H | LEARN. BUILD. DEVELOP.</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#05070D;color:#fff;padding-bottom:90px;overflow-x:hidden}
+.topBar{position:relative;text-align:center;padding:18px 12px 10px;background:radial-gradient(ellipse at top,#1A2233,#05070D);border-bottom:1px solid #D4AF3744}
+.topBar h1{margin:0;font-size:68px;line-height:1;font-weight:900;background:linear-gradient(180deg,#FFF8DC,#D4AF37,#8B6914,#F5D67B);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.topBar .sub{color:#38BDF8;font-weight:800;letter-spacing:4px;font-size:13px}
+.topBar .owner{color:#D4AF37;font-weight:700}
+.globeTopBtn{position:absolute;top:14px;right:14px;width:48px;height:48px;border-radius:50%;background:#0B1220;border:1px solid #38BDF8AA;font-size:24px;cursor:pointer}
+.globeTopBtn small{display:block;font-size:9px;color:#38BDF8;font-weight:900}
+.hero{padding:10px 14px;text-align:center}
+.shield{width:220px;height:250px;margin:10px auto;background:linear-gradient(180deg,#FFE27A,#D4AF37,#8B6914);clip-path:polygon(50% 0%,100% 12%,100% 52%,50% 100%,0% 52%,0% 12%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0A1628}
+.shield h1{font-size:55px;margin:0}
+.mainTitle{font-size:32px;font-weight:900;color:#D4AF37;margin:10px 0 2px}
+.mainSub{color:#38BDF8;font-size:20px;font-weight:800;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.luxBox{background:#0B1220;border:1px solid #D4AF37AA;border-radius:12px;padding:12px;text-align:center;font-size:13px}
+/* INTRO - NEW - NO YOUTUBE, NO DANCING */
+.introBox{background:linear-gradient(180deg,#0B1220,#05070D);border:1px solid #D4AF37AA;border-radius:18px;padding:16px;margin:14px}
+.step{display:flex;gap:10px;align-items:flex-start;background:#111827;padding:12px;border-radius:12px;margin:8px 0;text-align:right}
+.step b{font-size:22px}
+.step p{margin:2px 0 0;font-size:13px;line-height:1.6;color:#D1D5DB}
+.playIntro{background:#D4AF37;color:#000;border:none;padding:14px;border-radius:12px;font-weight:900;width:100%;font-size:16px;cursor:pointer;margin-top:8px}
+.introPlayer{display:none;background:#000;border-radius:12px;padding:16px;text-align:center;margin-top:10px}
+.introPlayer.active{display:block}
+.introPlayer h3{color:#D4AF37}
+.card{background:#111827;margin:12px;padding:18px;border-radius:18px;border:1px solid #D4AF3744}
+.btn{background:#38BDF8;color:#000;border:none;padding:15px;border-radius:12px;font-weight:900;font-size:16px;width:100%;cursor:pointer;margin-top:10px}
+.btn2{background:#fff;color:#000}.btn3{background:transparent;color:#fff;border:1px solid #4B5563}
+input,textarea{width:100%;padding:14px;margin:7px 0;border-radius:12px;border:none;font-size:16px;background:#fff;color:#000}
+label{font-weight:bold;font-size:14px;display:block;margin-top:8px}.hidden{display:none}
+.box{background:#0B0F1A;padding:13px;border-radius:12px;margin:9px 0;line-height:1.7}
+.post{background:#0B0F1A;padding:13px;border-radius:14px;margin:9px 0}
+.course{background:#0B0F1A;padding:14px;border-radius:14px;margin:9px 0;border:1px solid #D4AF3744}
+.tag{display:inline-block;background:#D4AF37;color:#000;font-size:11px;padding:3px 8px;border-radius:8px;font-weight:bold}
+.opt{display:block;background:#0B0F1A;padding:14px;border-radius:12px;margin:7px 0;cursor:pointer;border:2px solid #374151;text-align:left;direction:ltr}.opt.sel{background:#D4AF37;color:#000;font-weight:bold}
+.progress{height:8px;background:#374151;border-radius:10px;overflow:hidden}.progress div{height:100%;background:#D4AF37}
+.result-num{font-size:52px;text-align:center;font-weight:900;color:#D4AF37}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 0}.tab{flex-shrink:0;background:#1F2937;color:#fff;border:1px solid #D4AF3744;padding:11px 18px;border-radius:25px;font-weight:bold;cursor:pointer}.tab.active{background:#D4AF37;color:#000}
+.specGrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+.specBtn{background:#0B0F1A;border:2px solid #374151;border-radius:16px;padding:18px 10px;text-align:center;cursor:pointer;color:#fff}.specBtn.sel{border-color:#D4AF37;background:#1A2233}.specBtn span{font-size:30px;display:block}.specBtn b{display:block;margin-top:6px}.specBtn small{color:#9CA3AF}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0B0F1A;border-top:1px solid #D4AF3744;display:flex;justify-content:space-around;padding:10px 4px 14px;z-index:99}
+.bottomNav button{background:none;border:none;color:#9CA3AF;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:52px}.bottomNav button.active{color:#D4AF37}.bottomNav button span{font-size:20px}
+.chatfab{position:fixed;bottom:95px;right:14px;width:54px;height:54px;border-radius:50%;background:#25D366;font-size:23px;border:none;z-index:98;box-shadow:0 4px 15px #000}
+.chatbox{position:fixed;bottom:160px;right:8px;left:8px;max-width:430px;margin:auto;background:#ECE5DD;border-radius:16px;z-index:100;display:none;overflow:hidden}
+.chathead{background:#075E54;color:#fff;padding:12px;display:flex;align-items:center;gap:10px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#D4AF37;color:#000;display:flex;align-items:center;justify-content:center;font-weight:900}
+.chatmsgs{height:280px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#ECE5DD}
+.msg{padding:10px 12px;border-radius:12px;max-width:85%;font-size:14px;color:#000}.me{background:#DCF8C6;align-self:flex-end}.admin{background:#fff;align-self:flex-start}
+.quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#F0F2F5}.quick button{background:#fff;border:1px solid #25D366;color:#075E54;padding:7px 10px;border-radius:20px;font-size:12px;cursor:pointer}
+.chatinput{display:flex;gap:6px;padding:8px;background:#F0F2F5}.chatinput input{flex:1;margin:0;border-radius:25px}.sendBtn{width:48px;height:48px;border-radius:50%;background:#25D366;border:none;font-size:20px}
+.cert{border:2px dashed #D4AF37;padding:18px;text-align:center;background:#fff;color:#000;border-radius:16px}
+</style>
+</head>
+<body>
+<div class="topBar">
+<button class="globeTopBtn" onclick="toggleLang()">🌍<small id="globeLabel">EN</small></button>
+<h1>R.H</h1><div class="sub">LEARN • BUILD • DEVELOP</div><div class="owner">Eng. Rasheed</div>
+</div>
+
+<div id="home">
+<div class="hero">
+<div class="shield"><div style="font-size:35px">👑</div><h1>R.H</h1><p style="font-size:11px;font-weight:900">LEARN BUILD DEVELOP</p></div>
+<div class="mainTitle" data-ar="مهارتك = مستقبلك" data-en="Your Skills = Your Future">مهارتك = مستقبلك</div>
+<p class="mainSub" data-ar="تعلّم • ابنِ • تطوّر" data-en="Learn • Build • Develop">تعلّم • ابنِ • تطوّر</p>
+<div class="grid">
+<div class="luxBox">📚<br>كورسات</div>
+<div class="luxBox">💻<br>برمجة</div>
+<div class="luxBox">🇬🇧<br>انجليزي</div>
+<div class="luxBox">🎨<br>جرافيك</div>
+<div class="luxBox">💡<br>أفكار</div>
+<div class="luxBox">🎓<br>تعليم</div>
+</div>
+
+<!-- INTRO VIDEO - FIXED - NO YOUTUBE -->
+<div class="introBox">
+<h3 style="margin:0">🎬 فيديو تعريفي | Intro Video</h3>
+<p style="font-size:13px;color:#9CA3AF">البرنامج بيعمل ايه؟ خطوة بخطوة، من غير أي فيديو غريب.</p>
+<div class="step"><b>1️⃣</b><div><b>ادخل الاختبار</b><p>دوس على زرار "ابدأ اختبار" واختار تخصصك: برمجة، انجليزي، أو جرافيك.</p></div></div>
+<div class="step"><b>2️⃣</b><div><b>اعرف مستواك كام</b><p>10 أسئلة بس، بعدها بنقولك انت A1 ولا B1 ولا B2، ومستواك الحقيقي كام.</p></div></div>
+<div class="step"><b>3️⃣</b><div><b>روح للكورس بتاع مستواك</b><p>بعد الامتحان بنوديك على طول للكورس المناسب ليك، مش أي كورس وخلاص.</p></div></div>
+<div class="step"><b>4️⃣</b><div><b>كلم الأدمن في الشات</b><p>لو وقفت في حاجة، افتح الشات الأخضر تحت وكلم Eng. Rasheed مباشرة جوه البرنامج.</p></div></div>
+<button class="playIntro" onclick="playIntro()">▶ تشغيل الشرح - Play Intro</button>
+<div class="introPlayer" id="introPlayer">
+<h3 id="introText">1️⃣ ادخل الاختبار...</h3>
+<p id="introSub" style="color:#fff;line-height:1.8">اختار تخصصك الأول: برمجة، انجليزي، جرافيك</p>
+<div style="background:#374151;height:8px;border-radius:10px;overflow:hidden"><div id="introProg" style="height:100%;background:#D4AF37;width:25%"></div></div>
+<button class="btn" onclick="nextIntro()">التالي ➜</button>
+</div>
+<p style="font-size:12px;color:#9CA3AF;text-align:center;margin-top:8px">لما تصور فيديو حقيقي لنفسك، هنحط لينك الفيديو بتاعك هنا مكان الشرح ده.</p>
+</div>
+
+<button class="btn" style="background:#D4AF37" onclick="show('engtest')" data-ar="ابدأ اختبار - اعرف مستواك" data-en="Start Test - Know Your Level">ابدأ اختبار - اعرف مستواك</button>
+<button class="btn" onclick="show('courses')" data-ar="ادخل الكورسات" data-en="Open Courses">ادخل الكورسات</button>
+</div>
+</div>
+
+<div id="engtest" class="card hidden">
+<h2>اختبار R.H - اختار تخصصك</h2>
+<div id="startBox">
+<label>اكتب اسمك</label><input id="userName" type="text" placeholder="Ahmed">
+<label>هتختبر في ايه؟</label>
+<div class="specGrid">
+<div class="specBtn" onclick="pickSpec('eng',this)"><span>🇬🇧</span><b>انجليزي</b><small>10 أسئلة</small></div>
+<div class="specBtn" onclick="pickSpec('code',this)"><span>💻</span><b>برمجة</b><small>10 أسئلة</small></div>
+<div class="specBtn" onclick="pickSpec('graphic',this)"><span>🎨</span><b>جرافيك</b><small>10 أسئلة</small></div>
+</div>
+<p id="specHint" style="text-align:center;color:#D4AF37;font-weight:bold">اختر تخصصك عشان نبدأ</p>
+<button class="btn" onclick="startRealTest()">ابدأ اختبار تخصصي</button>
+</div>
+<div id="quizBox" class="hidden">
+<div class="progress"><div id="prog" style="width:10%"></div></div>
+<p id="qCount" style="text-align:center;font-weight:bold">سؤال 1 / 10</p>
+<div id="qBox"></div>
+<button class="btn" id="nextBtn" onclick="nextQ()">التالي</button>
+</div>
+<button class="btn btn2" onclick="show('home')">رجوع</button>
+</div>
+
+<div id="engresult" class="card hidden">
+<h2>نتيجتك</h2>
+<div style="text-align:center"><span id="resultSpec" style="background:#D4AF37;color:#000;padding:6px 14px;border-radius:20px;font-weight:900">انجليزي</span></div>
+<div class="result-num" id="engLevel">B1</div>
+<p style="text-align:center" id="engDesc"></p>
+<div class="box" style="text-align:center"><b>مستواك المناسب تبدأ منه:</b><br><span id="startLevel" style="color:#38BDF8;font-size:20px;font-weight:900">B1</span><br><small id="recCourse"></small></div>
+<div class="cert"><div style="font-size:30px;font-weight:900;color:#D4AF37">R.H</div><b>CERTIFICATE</b><br><span id="certName">Student</span><br>التخصص: <b id="certSpec">انجليزي</b> - المستوى: <b id="certLevel">B1</b><br><small>Eng. Rasheed Helmy</small></div>
+<button class="btn" onclick="show('courses')">روح للكورس بتاع مستواك ➜</button>
+<button class="btn btn2" onclick="show('home')">رجوع</button>
+</div>
+
+<div id="community" class="card hidden">
+<h2>المجتمع</h2>
+<label>اسمك</label><input id="postName" type="text" placeholder="Ahmed">
+<label>اكتب بوست</label><textarea id="postText" rows="2" placeholder="..."></textarea>
+<button class="btn" onclick="addPost()">انشر</button><div id="posts"></div>
+<button class="btn btn2" onclick="show('home')">رجوع</button>
+</div>
+
+<div id="courses" class="card hidden">
+<h2>متجر كورسات R.H - 3 تخصصات بس</h2>
+<div class="tabs">
+<button class="tab active" onclick="filterCourse('all',this)">الكل</button>
+<button class="tab" onclick="filterCourse('eng',this)">انجليزي</button>
+<button class="tab" onclick="filterCourse('code',this)">برمجة</button>
+<button class="tab" onclick="filterCourse('graphic',this)">جرافيك</button>
+</div>
+<div id="courseList"></div>
+<button class="btn btn2" onclick="show('home')">رجوع</button>
+</div>
+
+<div id="team" class="card hidden">
+<h2>الفريق</h2>
+<div class="box"><b>Eng. Rasheed Helmy</b> <span class="tag">ADMIN</span></div>
+<div id="modsList"></div>
+<button class="btn btn2" onclick="show('home')">رجوع</button>
+</div>
+
+<footer><b style="color:#D4AF37">R.H | LEARN. BUILD. DEVELOP. - Eng. Rasheed Helmy</b><br>مهارتك = مستقبلك</footer>
+
+<div class="bottomNav">
+<button class="active" onclick="show('home');setActive(this)"><span>🏠</span><span>الرئيسية</span></button>
+<button onclick="show('courses');setActive(this)"><span>📖</span><span>كورسات</span></button>
+<button onclick="show('engtest');setActive(this)"><span>💡</span><span>اختبار</span></button>
+<button onclick="show('community');setActive(this)"><span>👥</span><span>مجتمع</span></button>
+<button onclick="openChat()"><span>💬</span><span>شات</span></button>
+</div>
+
+<button class="chatfab" onclick="openChat()">💬</button>
+<div id="chatbox" class="chatbox">
+<div class="chathead"><div class="avatar">R.H</div><div style="flex:1"><b>R.H - Eng. Rasheed - الأدمن</b><br><small>متصل الآن - رد سريع</small></div><span onclick="openChat()" style="cursor:pointer">✕</span></div>
+<div class="quick"><button onclick="quickSend('عايز اختبار برمجة')">💻 برمجة</button><button onclick="quickSend('عايز اختبار انجليزي')">🇬🇧 انجليزي</button><button onclick="quickSend('عايز اختبار جرافيك')">🎨 جرافيك</button><button onclick="quickSend('عايز اعرف مستوايا كام')">📊 مستوايا كام؟</button></div>
+<div class="chatmsgs" id="chatmsgs"><div class="msg admin"><b>الأدمن - Eng. Rasheed:</b><br>أهلا بيك 👋 انا معاك هنا جوه البرنامج.<br>اختار تخصصك واعمل الاختبار، وانا هقولك تروح لأنهي كورس.</div></div>
+<div class="chatinput"><input id="chatIn" type="text" placeholder="اكتب رسالتك للأدمن..."><button class="sendBtn" onclick="sendChat()">➤</button></div>
+</div>
+
+<script>
+let lang='ar';
+function toggleLang(){lang=lang==='ar'?'en':'ar';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-ar]').forEach(e=>{e.textContent=e.getAttribute(lang==='ar'?'data-ar':'data-en')});document.getElementById('globeLabel').innerText=lang==='ar'?'EN':'عربي';renderCourses();}
+function setActive(btn){document.querySelectorAll('.bottomNav button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function show(id){['home','engtest','engresult','community','courses','team'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
+// INTRO PLAYER
+let introStep=0;
+let introData=[{t:'1️⃣ ادخل الاختبار',s:'دوس على "ابدأ اختبار" واختار تخصصك: برمجة، انجليزي، جرافيك',p:'25%'},{t:'2️⃣ اعرف مستواك كام',s:'جاوب على 10 أسئلة، وهنقولك مستواك A1 ولا B1 ولا B2',p:'50%'},{t:'3️⃣ روح للكورس بتاع مستواك',s:'بعد النتيجة بنوديك على طول للكورس المناسب لمستواك، مش أي كورس',p:'75%'},{t:'4️⃣ كلم الأدمن في الشات',s:'افتح الشات الأخضر وكلم Eng. Rasheed مباشرة جوه البرنامج، هيساعدك',p:'100%'}];
+function playIntro(){document.getElementById('introPlayer').classList.add('active');introStep=0;updateIntro();}
+function updateIntro(){document.getElementById('introText').innerText=introData[introStep].t;document.getElementById('introSub').innerText=introData[introStep].s;document.getElementById('introProg').style.width=introData[introStep].p;}
+function nextIntro(){introStep=(introStep+1)%4;updateIntro();}
+const TESTS={
+eng:[{q:'I ___ to school every day.',o:['go','goes','going','goed'],a:0},{q:'She ___ English very well.',o:['speak','speaks','speaking','spoke'],a:1},{q:'Past of "eat"?',o:['eated','ate','eating','eats'],a:1},{q:'They ___ playing now.',o:['is','are','am','be'],a:1},{q:'I have ___ money.',o:['many','much','peoples','few cars'],a:1},{q:'If it rains, we ___ home.',o:['stay','will stay','stayed','stays'],a:1},{q:'Synonym of "happy"?',o:['sad','joyful','angry','tired'],a:1},{q:'He lived here ___ 2015.',o:['for','since','from','at'],a:1},{q:'This book is ___ than that.',o:['more interesting','most interesting','interestinger','interesting'],a:0},{q:'I wish I ___ speak French.',o:['can','could','will','am'],a:1}],
+code:[{q:'What is Python?',o:['Snake','Programming Language','Game','App'],a:1},{q:'HTML stands for?',o:['HyperText Markup Language','High Text','Home Tool','Hyper Tool'],a:0},{q:'Which is used for styling?',o:['HTML','CSS','Python','SQL'],a:1},{q:'What is <div> in HTML?',o:['Container','Image','Link','Button'],a:0},{q:'Which language for apps?',o:['Flutter','Photoshop','Canva','Word'],a:0},{q:'What is variable?',o:['Box to store data','Image','Video','Link'],a:0},{q:'Which is backend?',o:['Python / Node','CSS','Figma','Canva'],a:0},{q:'What is Bug?',o:['Error in code','Animal','Design','Color'],a:0},{q:'Which makes website interactive?',o:['JavaScript','Photoshop','Word','Excel'],a:0},{q:'What is GitHub?',o:['Code hosting','Game','Photo app','Chat'],a:0}],
+graphic:[{q:'Best tool for photo editing?',o:['Photoshop','Word','Excel','Python'],a:0},{q:'What is Logo?',o:['Brand Symbol','Code','Video','Text'],a:0},{q:'Which tool for fast design?',o:['Canva','Python','SQL','HTML'],a:0},{q:'What is UI?',o:['User Interface','Code','Server','Database'],a:0},{q:'Best for vector?',o:['Illustrator','Word','Excel','Notepad'],a:0},{q:'What is Color Theory?',o:['Colors harmony','Coding','Typing','Video'],a:0},{q:'Figma is for?',o:['UI/UX Design','Coding','Video','Music'],a:0},{q:'What is Typography?',o:['Font Design','Coding','Photo','Video'],a:0},{q:'Which format is high quality?',o:['PNG','TXT','MP3','DOC'],a:0},{q:'What is Branding?',o:['Brand Identity','Code','Server','Bug'],a:0}],
+};
+let spec='eng', specName={eng:'انجليزي',code:'برمجة',graphic:'جرافيك'};
+function pickSpec(s,el){spec=s;document.querySelectorAll('.specBtn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');document.getElementById('specHint').innerText='اخترت: '+specName[s]+' ✅';}
+let cur=0,ans=[],sel=-1,currentQS=[];
+function startRealTest(){let n=document.getElementById('userName').value.trim();if(!n){alert('اكتب اسمك الأول');return;}currentQS=TESTS[spec];cur=0;ans=new Array(10).fill(-1);document.getElementById('startBox').classList.add('hidden');document.getElementById('quizBox').classList.remove('hidden');renderQ();}
+function renderQ(){document.getElementById('qCount').innerText='سؤال '+(cur+1)+' / 10 - '+specName[spec];document.getElementById('prog').style.width=((cur+1)*10)+'%';let q=currentQS[cur];let h='<div style="background:#0B0F1A;padding:16px;border-radius:12px;direction:ltr;text-align:left"><b>'+(cur+1)+'. '+q.q+'</b></div>';q.o.forEach((opt,i)=>{h+='<div class="opt" onclick="pickOpt('+i+',this)">'+opt+'</div>'});document.getElementById('qBox').innerHTML=h;document.getElementById('nextBtn').innerText=cur===9?'اعرف نتيجتي':'التالي';}
+function pickOpt(i,el){sel=i;document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));el.classList.add('sel');}
+function nextQ(){if(sel===-1){alert('اختار إجابة');return;}ans[cur]=sel;sel=-1;if(cur<9){cur++;renderQ();}else{let s=0;ans.forEach((a,i)=>{if(a===currentQS[i].a)s++});let lvl=s<=2?'A1 - Beginner':s<=4?'A2 - Elementary':s<=6?'B1 - Intermediate':s<=8?'B2 - Advanced':'C1 - Expert';let startLvl=s<=3?'ابدأ من الصفر':s<=6?'ابدأ من المتوسط':'ابدأ من المتقدم';let rec=spec==='eng'?(s<=4?'British Council - Beginners':'IELTS - Coursera'):spec==='code'?(s<=4?'Python - Udemy':'CS50 Harvard'):(s<=4?'Canva - Free':'Photoshop - Udemy');document.getElementById('engLevel').innerText=lvl+' ('+s+'/10)';document.getElementById('engDesc').innerText='يا '+document.getElementById('userName').value+' - جبت '+s+'/10';document.getElementById('resultSpec').innerText=specName[spec];document.getElementById('startLevel').innerText=startLvl;document.getElementById('recCourse').innerText='الكورس المناسب ليك: '+rec;document.getElementById('certLevel').innerText=lvl;document.getElementById('certSpec').innerText=specName[spec];document.getElementById('certName').innerText=document.getElementById('userName').value;show('engresult');}}
+const COURSES=[
+{cat:'eng',title:'English Beginners - British Council',desc:'من A1 لـ B1',price:'Free',link:'https://www.britishcouncil.org/english'},
+{cat:'eng',title:'IELTS Prep - Coursera',desc:'تحضير IELTS كامل',price:'Free',link:'https://www.coursera.org/specializations/ielts'},
+{cat:'code',title:'Python - Udemy',desc:'بايثون من الصفر',price:'$12.99',link:'https://www.udemy.com/topic/python/'},
+{cat:'code',title:'HTML + CSS + JS - Coursera',desc:'اعمل موقع زي R.H',price:'Free',link:'https://www.coursera.org/learn/html-css-javascript-for-web-developers'},
+{cat:'code',title:'Flutter - Mobile Apps',desc:'تطبيقات موبايل',price:'$14.99',link:'https://www.udemy.com/topic/flutter/'},
+{cat:'code',title:'CS50 Harvard',desc:'أشهر كورس برمجة',price:'Free',link:'https://cs50.harvard.edu/x/'},
+{cat:'graphic',title:'Photoshop - Udemy',desc:'فوتوشوب من الصفر',price:'$12.99',link:'https://www.udemy.com/topic/adobe-photoshop/'},
+{cat:'graphic',title:'Illustrator - Logo Design',desc:'اعمل لوجو',price:'$11.99',link:'https://www.udemy.com/topic/adobe-illustrator/'},
+{cat:'graphic',title:'Canva - Fast Design',desc:'تصميم سريع',price:'Free',link:'https://www.canva.com/learn/'},
+];
+let currentFilter='all';
+function renderCourses(){let list=COURSES.filter(c=>currentFilter==='all'||c.cat===currentFilter);let h='';list.forEach(c=>{h+='<div class="course"><b>'+c.title+'</b><br><small>'+c.desc+'</small><br><span style="color:#4ADE80;font-weight:900">'+c.price+'</span><br><button class="btn btn3" onclick="window.open(\''+c.link+'\',\'_blank\')">افتح الكورس الحقيقي</button></div>';});document.getElementById('courseList').innerHTML=h;}
+renderCourses();
+function filterCourse(cat,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));btn.classList.add('active');currentFilter=cat;renderCourses();}
+let posts=[{name:'Ahmed',text:'انا جبت B1، ازاي أوصل B2؟',likes:5},{name:'Eng. Rasheed',text:'اسمع انجليزي 30 دقيقة كل يوم.',likes:12}];
+function renderPosts(){document.getElementById('posts').innerHTML=posts.map((p,i)=>'<div class="post"><b>'+p.name+'</b><br><small>'+p.text+'</small><br><button onclick="posts['+i+'].likes++;renderPosts()" style="background:#374151;color:#fff;border:none;padding:7px 12px;border-radius:8px;margin-top:6px">❤️ '+p.likes+'</button></div>').join('');}
+renderPosts();
+function addPost(){let n=document.getElementById('postName').value||'Guest';let t=document.getElementById('postText').value.trim();if(!t){alert('اكتب حاجة');return;}posts.unshift({name:n,text:t,likes:0});document.getElementById('postText').value='';renderPosts();}
+function openChat(){let b=document.getElementById('chatbox');b.style.display=b.style.display==='block'?'none':'block';}
+function quickSend(t){document.getElementById('chatIn').value=t;sendChat();}
+function sendChat(){let inp=document.getElementById('chatIn');let txt=inp.value.trim();if(!txt)return;let box=document.getElementById('chatmsgs');box.innerHTML+='<div class="msg me">'+txt+'</div>';inp.value='';setTimeout(()=>{let r='تمام ✅ انا الأدمن Eng. Rasheed، اعمل الاختبار الأول وانا هقولك تروح لأنهي كورس على حسب مستواك.';if(txt.includes('برمجة'))r='تمام، دوس على اختبار برمجة، وبعد النتيجة هوديك لكورس Python المناسب ليك.';if(txt.includes('انجليزي'))r='تمام، دوس على اختبار انجليزي، وبعد النتيجة هوديك لكورس British Council أو IELTS.';if(txt.includes('جرافيك'))r='تمام، دوس على اختبار جرافيك، وبعد النتيجة هوديك لكورس Canva أو Photoshop.';if(txt.includes('مستوايا'))r='عشان تعرف مستواك، دوس على "ابدأ اختبار" واختار تخصصك، بعد 10 أسئلة هتعرف مستواك كام.';box.innerHTML+='<div class="msg admin"><b>الأدمن:</b><br>'+r+'</div>';box.scrollTop=box.scrollHeight;},700);box.scrollTop=box.scrollHeight;}
+document.getElementById('chatIn').addEventListener('keypress',e=>{if(e.key==='Enter')sendChat();});
+</script>
+</body>
+  </html>
