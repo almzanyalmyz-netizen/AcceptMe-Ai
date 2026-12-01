@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.H - LEARN BUILD DEVELOP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:sans-serif;background:#0A1628;color:#fff;padding-bottom:90px;transition:0.3s}
+body.light{background:#f2f2f2;color:#111}
+.top{display:flex;justify-content:space-between;align-items:center;padding:15px 18px}
+.logo-mini{font-weight:900;color:#D4AF37}
+.dots{font-size:28px;cursor:pointer;padding:5px 12px;background:rgba(255,255,255,.1);border-radius:12px}
+.hero{text-align:center;padding:10px 15px}
+.shield{width:230px;height:270px;margin:10px auto;background:linear-gradient(180deg,#FFE27A,#D4AF37 40%,#8B6914 75%,#FFD700);clip-path:polygon(50% 0%,100% 12%,100% 52%,50% 100%,0% 52%,0% 12%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0A1628;box-shadow:0 0 40px #D4AF37;position:relative}
+.shield:before{content:"";position:absolute;inset:10px;border:3px solid rgba(0,0,0,.25);clip-path:polygon(50% 0%,100% 12%,100% 52%,50% 100%,0% 52%,0% 12%)}
+.crown{font-size:38px}
+.shield h1{font-size:58px;margin:0;line-height:1}
+.shield p{font-size:11px;font-weight:900;margin:5px 0 0;letter-spacing:1px}
+.shield small{font-size:10px}
+.title{color:#D4AF37;font-size:30px;margin:15px 0 5px;font-weight:900}
+.title.white{color:#fff}
+.title.blue{color:#00D4FF}
+.sub{color:#00D4FF;margin:0 0 15px}
+.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:0 15px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.3);padding:14px 5px;border-radius:16px;font-size:13px}
+body.light .card{background:#fff}
+.section{margin:18px 15px}
+.video{background:#16294D;border-radius:18px;padding:15px;margin-bottom:12px;text-align:right;border:1px solid rgba(0,212,255,.3)}
+body.light .video{background:#fff}
+.video b{font-size:15px}
+.video p{font-size:13px;opacity:.8;margin:6px 0 10px}
+.video button{background:#D4AF37;border:none;padding:10px 20px;border-radius:20px;font-weight:900;cursor:pointer}
+.video iframe{width:100%;height:180px;border-radius:12px;margin-top:10px;display:none;border:none}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#0F1F3D;border-top:2px solid #D4AF37;display:flex;justify-content:space-around;padding:12px 5px;z-index:99}
+body.light .nav{background:#fff}
+.nav div{text-align:center;font-size:12px;cursor:pointer;opacity:.6}
+.nav div.active{opacity:1;color:#D4AF37;font-weight:900}
+/* Settings + Auth Modal */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.box{background:#12233F;width:100%;max-width:480px;border-radius:25px 25px 0 0;padding:20px;max-height:85vh;overflow:auto}
+body.light .box{background:#fff}
+.box h3{margin:0 0 15px}
+.opt{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);padding:12px;border-radius:12px;margin-bottom:10px}
+body.light .opt{background:#eee}
+.opt button{background:#D4AF37;border:none;padding:8px 14px;border-radius:20px;font-weight:900;cursor:pointer}
+input{width:100%;padding:13px;margin:7px 0;border-radius:12px;border:1px solid #ccc;font-size:15px}
+.btn-main{width:100%;background:#D4AF37;border:none;padding:14px;border-radius:12px;font-weight:900;font-size:16px;cursor:pointer;margin-top:8px}
+.btn-sec{width:100%;background:transparent;border:1px solid #D4AF37;color:#D4AF37;padding:12px;border-radius:12px;font-weight:900;cursor:pointer;margin-top:8px}
+.close{text-align:center;margin-top:12px;opacity:.7;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="top">
+<div class="logo-mini">R.H - Eng. Rasheed</div>
+<div class="dots" onclick="openSettings()">⋮</div>
+</div>
+
+<div class="hero">
+<div class="shield"><div class="crown">👑</div><h1>R.H</h1><p>LEARN BUILD DEVELOP</p><small>⭐ ⭐ ⭐</small></div>
+<h2 class="title" id="mainTitle">مهارتك = مستقبلك</h2>
+<p class="sub">تعلّم . ابنِ . تطوّر</p>
+</div>
+
+<div class="cards">
+<div class="card">📚<br>كورسات</div>
+<div class="card">💻<br>برمجة</div>
+<div class="card">💼<br>شغل</div>
+<div class="card">💡<br>أفكار</div>
+<div class="card">🎓<br>تعليم</div>
+<div class="card">📈<br>تطوير</div>
+</div>
+
+<div class="section">
+<h3>🎬 فيديوهات تعريفية | Intro Videos</h3>
+<div class="video"><b>🇪🇬 بالعربي - البرنامج بيقدم ايه؟</b><p>فين المكان؟ تروح فين؟ ازاي تبدأ؟ فيديو قصير 3 دقايق.</p><button onclick="playVideo('vid1','https://www.youtube.com/embed/dQw4w9WgXcQ')">▶ تشغيل الفيديو</button><iframe id="vid1"></iframe></div>
+<div class="video"><b>🇺🇸 In English - What does the program offer?</b><p>Where is it? How to join? Short 3 min intro.</p><button onclick="playVideo('vid2','https://www.youtube.com/embed/dQw4w9WgXcQ')">▶ Play Video</button><iframe id="vid2"></iframe></div>
+<p style="font-size:12px;opacity:.7;text-align:center">عشان تحط فيديوهاتك الحقيقية، غير لينك اليوتيوب في الكود</p>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal" id="settingsModal" onclick="if(event.target==this)closeSettings()">
+<div class="box">
+<h3>⚙️ الإعدادات - Settings</h3>
+<div class="opt"><span>💡 الإضاءة / Theme</span><button onclick="toggleTheme()">ليلي / نهاري</button></div>
+<div class="opt"><span>🌐 اللغة / Language</span><button onclick="toggleLang()">عربي / English</button></div>
+<div class="opt"><span>🎨 لون العنوان / Title Color</span><button onclick="changeTitle()">تغيير</button></div>
+<h3>👤 الحساب - Account</h3>
+<div id="authArea">
+<input id="email" type="email" placeholder="الإيميل / Email">
+<input id="pass" type="password" placeholder="كلمة السر / Password">
+<button class="btn-main" onclick="login()">تسجيل دخول / Login</button>
+<button class="btn-sec" onclick="register()">إنشاء حساب جديد / Register</button>
+</div>
+<p id="userInfo" style="display:none;text-align:center;font-weight:900"></p>
+<button class="btn-sec" id="logoutBtn" style="display:none" onclick="logout()">تسجيل خروج / Logout</button>
+<div class="close" onclick="closeSettings()">إغلاق ✕</div>
+</div>
+</div>
+
+<div class="nav">
+<div class="active">🏠<br>الرئيسية</div>
+<div onclick="alert('صفحة الكورسات قريبا')">📚<br>كورسات</div>
+<div onclick="alert('صفحة الاختبار قريبا')">📝<br>اختبار</div>
+<div onclick="alert('صفحة المجتمع قريبا')">👥<br>مجتمع</div>
+<div onclick="alert('صفحة الشات قريبا')">💬<br>شات</div>
+</div>
+
+<script>
+let titleMode=0;
+function openSettings(){document.getElementById('settingsModal').classList.add('open');checkUser()}
+function closeSettings(){document.getElementById('settingsModal').classList.remove('open')}
+function toggleTheme(){document.body.classList.toggle('light')}
+function toggleLang(){alert('تم تغيير اللغة / Language Changed - هنكمل الترجمة في الخطوة الجاية')}
+function changeTitle(){let t=document.getElementById('mainTitle');titleMode=(titleMode+1)%3;t.className='title'+(titleMode==0?'':titleMode==1?' white':' blue');}
+function playVideo(id,link){let f=document.getElementById(id);f.style.display='block';f.src=link+'?autoplay=1'}
+function register(){let e=document.getElementById('email').value,p=document.getElementById('pass').value;if(!e||!p){alert('اكتب الإيميل وكلمة السر');return}localStorage.setItem('rh_user',e);localStorage.setItem('rh_pass',p);alert('تم إنشاء الحساب بنجاح ✅');checkUser()}
+function login(){let e=document.getElementById('email').value,p=document.getElementById('pass').value;if(e==localStorage.getItem('rh_user')&&p==localStorage.getItem('rh_pass')){alert('أهلا بيك يا '+e);checkUser()}else{alert('الإيميل أو كلمة السر غلط، اعمل حساب جديد الأول')}}
+function checkUser(){let u=localStorage.getItem('rh_user');if(u){document.getElementById('authArea').style.display='none';document.getElementById('userInfo').style.display='block';document.getElementById('userInfo').innerText='مسجل دخول: '+u;document.getElementById('logoutBtn').style.display='block'}}
+function logout(){localStorage.removeItem('rh_user');location.reload()}
+checkUser();
+</script>
+</body>
+</html>
